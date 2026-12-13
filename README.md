@@ -7,17 +7,18 @@ This project teaches one part of an **agentic software development life cycle (S
 ## What runs today
 
 ```text
-Public training fixture (JSON)
+Fictional training scenario (JSON)
   → intake.py: check required fields (Python, no AI)
   → source-labeled text handoff (stdout)
   → human compares it with the original source
 ```
 
-The example comes from a [public Epic Creator evaluation fixture](https://github.com/fullsend-ai/epic-creator/blob/main/eval/cases/case-001-simple-two-component/artifacts/strat-tasks/RHAISTRAT-9001.md): a model deployment appears Pending in the OpenShift AI Dashboard, but the user cannot see why without leaving the Dashboard. **This is a training fixture, not a real customer report.**
+The example is an [invented Pending-model scenario](cases/pending-model-scenario.md): a model deployment appears Pending in a dashboard, but the user cannot tell whether to wait or ask for help. **It is not a customer report or a claim about any product's current behavior.**
 
 | Piece | Technology | Job |
 |---|---|---|
-| `cases/pending-model.json` | JSON | Holds the reported problem, impact, desired outcome, source, evidence, and open questions separately. This is our lab format, not a Jira schema. |
+| `cases/pending-model.json` | JSON | Holds the scenario's problem, impact, desired outcome, source, evidence, and open questions separately. This is our lab format, not a Jira schema. |
+| `cases/pending-model-scenario.md` | Markdown | The source text for the invented exercise; keeps the example self-contained. |
 | `intake.py` | Python standard library (`json`, `pathlib`) | Refuses missing or empty required fields, then prints a handoff. It does not establish whether a claim is true. |
 | `tests/test_intake.py` | Python `unittest` | Checks that the example produces a labeled handoff and that an intake without evidence is rejected. |
 | `AGENTS.md` | Markdown | Tool-agnostic entry point for coding agents; points to the shared project brief when relevant. |
@@ -35,26 +36,24 @@ python3 -m unittest discover -s tests -v
 python3 intake.py cases/pending-model.json
 ```
 
-The second command prints the source, observation, impact, desired outcome, evidence, and unanswered questions. If a required field is empty, it prints an error and exits without a handoff. Compare its output with the [original fixture](https://github.com/fullsend-ai/epic-creator/blob/main/eval/cases/case-001-simple-two-component/artifacts/strat-tasks/RHAISTRAT-9001.md): which details come from the source, and which would you still need to ask a customer or engineer?
+The second command prints the source, observation, impact, desired outcome, evidence, and unanswered questions. If a required field is empty, it prints an error and exits without a handoff. Compare its output with the [scenario](cases/pending-model-scenario.md): which details come from that text, and which would you still need to ask a customer or engineer?
 
 ## Where the agents fit next
 
-The following steps use **existing tools in separate repositories**; this lab does not run them yet:
+The following steps are **conceptual**; this lab does not run them yet:
 
 ```text
 Checked handoff
-  → RFE Creator: draft and review the WHAT and WHY
+  → work-item tool: draft and review the WHAT and WHY
   → human review: confirm customer need and acceptance criteria
-  → Strat Creator: propose and review the architectural HOW
+  → strategy tool: propose and review the architectural HOW
   → human engineering sign-off
-  → Epic Creator: propose implementation and investigation epics
+  → epic tool: propose implementation and investigation epics
 ```
 
-- [RFE Creator](https://github.com/fullsend-ai/rfe-creator) uses skills such as `rfe-create` and `rfe-review` to produce and assess a request. We should not let a draft invent a customer, measurement, release commitment, or solution.
-- [Strat Creator](https://github.com/fullsend-ai/strat-creator) refines an approved RFE using architecture context; a staff engineer or architect signs off on the strategy.
-- [Epic Creator](https://github.com/fullsend-ai/epic-creator) breaks a signed-off strategy into a reviewed proposal of dependent epics. The owning engineering team checks that breakdown.
+Work-item drafting should describe what a user needs and why without inventing a customer, measurement, release commitment, or solution. Strategy and epic proposals come later, after human review.
 
-Our next exercise is to take the **human-checked** output from `intake.py` into RFE Creator in a separate checkout, inspect its draft and review, and record one specific mistake or missing question. Only then should we change an instruction or check and compare before and after.
+Our next exercise is to take the **human-checked** output from `intake.py` into a separately configured drafting tool, inspect its draft and review, and record one specific mistake or missing question. Only then should we change an instruction or check and compare before and after.
 
 ## Boundaries
 

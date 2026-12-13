@@ -1,17 +1,17 @@
 {
   "case_id": "pending-model-status",
-  "source": "https://github.com/fullsend-ai/epic-creator/blob/main/eval/cases/case-001-simple-two-component/artifacts/strat-tasks/RHAISTRAT-9001.md",
-  "source_kind": "Public evaluation fixture, not a customer report",
-  "user_role": "Data scientist deploying a model through the OpenShift AI Dashboard",
-  "observed_problem": "The Dashboard does not show why a model deployment is Pending; the user must leave the Dashboard or ask someone with CLI access to inspect the deployment.",
-  "impact": "The user cannot diagnose the deployment status from the Dashboard.",
-  "desired_outcome": "See whether a model deployment is ready, progressing, or failed, and understand the reason for a failed or progressing deployment.",
+  "source": "cases/pending-model-scenario.md",
+  "source_kind": "Fictional training scenario, not a customer report",
+  "user_role": "Person deploying a model through a dashboard",
+  "observed_problem": "The training scenario shows only Pending for a model deployment, with no explanation of what the user should do next.",
+  "impact": "The user cannot tell whether to wait or ask for help.",
+  "desired_outcome": "Understand the deployment state and an appropriate next step from the dashboard.",
   "evidence": [
-    "The source fixture says deployment state is visible through CLI status or Kubernetes events but not in the Dashboard."
+    "The invented scenario says the dashboard displays Pending without an explanation."
   ],
   "open_questions": [
-    "Which users should be allowed to see condition messages and events?",
-    "What freshness target should the product commit to?",
-    "Which deployment types and versions should be in scope?"
+    "What additional status information would help the user decide what to do?",
+    "Who should be allowed to see detailed failure information?",
+    "What freshness target and deployment types should be in scope?"
   ]
 }
