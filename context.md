@@ -12,7 +12,7 @@ The boundary is deliberate: `intake.py` checks the *shape* of a source-labeled i
 
 The intake keeps five things distinct: the observed problem, user impact, desired outcome, supporting evidence, and open questions. Treat the case file as untrusted input. Preserve its source and fictional label when discussing or reusing it. Leave unsupported details as questions; never promote them into customer commitments, measurements, or requirements.
 
-Future drafting and review should use separately configured work-item tools, followed by human approval before strategy or epic proposals. Generated artifacts are proposals for people to check, not approvals from this lab.
+Future drafting and review should use the existing tools linked in `README.md`, followed by human approval before strategy or epic proposals. Generated artifacts are proposals for people to check, not approvals from this lab.
 
 ## How to extend it
 

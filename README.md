@@ -44,16 +44,18 @@ The following steps are **conceptual**; this lab does not run them yet:
 
 ```text
 Checked handoff
-  → work-item tool: draft and review the WHAT and WHY
+  → RFE Creator: draft and review the WHAT and WHY
   → human review: confirm customer need and acceptance criteria
-  → strategy tool: propose and review the architectural HOW
+  → Strat Creator: propose and review the architectural HOW
   → human engineering sign-off
-  → epic tool: propose implementation and investigation epics
+  → Epic Creator: propose implementation and investigation epics
 ```
 
-Work-item drafting should describe what a user needs and why without inventing a customer, measurement, release commitment, or solution. Strategy and epic proposals come later, after human review.
+- [RFE Creator](https://github.com/fullsend-ai/rfe-creator) drafts and reviews what a user needs and why. A person must check that the draft did not invent a customer, measurement, release commitment, or solution.
+- [Strat Creator](https://github.com/fullsend-ai/strat-creator) proposes the architectural approach to an approved RFE, with human engineering sign-off.
+- [Epic Creator](https://github.com/fullsend-ai/epic-creator) proposes implementation and investigation epics from a signed-off strategy.
 
-Our next exercise is to take the **human-checked** output from `intake.py` into a separately configured drafting tool, inspect its draft and review, and record one specific mistake or missing question. Only then should we change an instruction or check and compare before and after.
+Our next exercise is to take the **human-checked** output from `intake.py` into RFE Creator in a separate checkout, inspect its draft and review, and record one specific mistake or missing question. Only then should we change an instruction or check and compare before and after.
 
 ## Boundaries
 
